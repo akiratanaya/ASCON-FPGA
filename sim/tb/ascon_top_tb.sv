@@ -54,6 +54,9 @@ module ascon_top_tb;
     );
 
     initial begin
+        $dumpfile("sim/waves/ascon_top.vcd");
+        $dumpvars(0, ascon_top_tb);
+
         clk           = 0;
         rst_n         = 0;
         start         = 0;

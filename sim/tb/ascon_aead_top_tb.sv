@@ -54,6 +54,9 @@ module ascon_aead_top_tb;
     localparam logic [127:0] EXPECTED_TAG_COUNT1 = {64'hc62e8bee468ff66b, 64'h31c9be1182279c4f};
 
     initial begin
+        $dumpfile("sim/waves/ascon_aead_top.vcd");
+        $dumpvars(0, ascon_aead_top_tb);
+
         clk          = 0;
         rst_n        = 0;
         start        = 0;
