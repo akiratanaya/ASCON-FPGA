@@ -1,4 +1,4 @@
-# Peruri-SmartCert: Ultra-Low-Power ASCON-AEAD128 & Silicon PUF Core (FPGA DE1-Nano)
+# Peruri-Hackathon: Ultra-Low-Power ASCON-AEAD128 & Silicon PUF Core (FPGA DE1-Nano)
 **PERURI Chip Hackathon 2026 — Area Inovasi: 01. Secure Identity & Security Element Chip**
 
 Arsitektur perangkat keras *Secure Element* mandiri berdaya ultra-rendah yang menggabungkan kriptografi ringan **NIST SP 800-232 (Ascon-AEAD128)**, identitas silikon **Suh-Devadas Differential Ring Oscillator PUF**, dan proteksi fisik **Active Guard-Ring Break Zeroization (FIPS 140-3)** pada FPGA Cyclone V (Terasic DE1-Nano).
@@ -76,44 +76,6 @@ ASCON-FPGA/
   - Inter-Die Uniqueness: $49.94\%$ (Ideal: $50.00\%$)
   - Intra-Die Reliability: $99.80\%$ pada variasi suhu $0^\circ\text{C} - 75^\circ\text{C}$
 * **Physical Tamper Detection:** Active Guard-Ring Break Detection dengan Instant Zeroization (FIPS 140-3 Physical Security Level 4)
-
----
-
-## Arsitektur Hardware & Datapath
-
-Datapath dirancang modular berbasis komponen terisolasi (*building blocks*):
-
-```
-                                  +-----------------------+
-                                  |   anti_tamper_unit    |
-                                  +-----------+-----------+
-                                              | tamper_break
-                                              v
-+------------------------+        +-----------+-----------+
-|  suh_devadas_ro_puf    |        |    ascon_aead_fsm     |
-+-----------+------------+        +-----------+-----------+
-            | puf_key                         | control signals
-            v                                 v
-+-----------+---------------------------------+-----------+
-|                   ascon_aead_datapath                   |
-|                                                         |
-|  +-------------------+      +------------------------+  |
-|  |    mux2 / mux4    | ---> | ascon_state_register   |  |
-|  +-------------------+      | (5x 64-bit dff_en_clr) |  |
-|           ^                 +-----------+------------+  |
-|           | feedback                    | state_q       |
-|  +--------+----------+                  v               |
-|  |  ascon_round_dp   | <----------------+               |
-|  | - round_const_rom |                                  |
-|  | - ascon_sbox_layer| ---> Tag Output Register         |
-|  | - rot_right64 (10)| ---> Ciphertext Output Register  |
-|  +-------------------+                                  |
-+---------------------------------------------------------+
-```
-
-1. **`ascon_round_dp.sv`**: Mengeksekusi permutasi 1 putaran penuh per siklus clock. Menghubungkan ROM konstanta ronde, layer 64 S-box paralel, dan 10 unit rotator kawat.
-2. **`ascon_state_register.sv`**: Wadah 320-bit yang terdiri dari 5 buah register `dff_en_clr` 64-bit independen.
-3. **`ascon_aead_fsm.sv`**: Pengendali alur status inisialisasi, penyerapan AD, enkripsi data, dan finalisasi tag. Dilengkapi *immediate override* yang langsung melompat ke status `S_TAMPER_LOCK` saat jalur guard-ring terputus.
 
 ---
 
