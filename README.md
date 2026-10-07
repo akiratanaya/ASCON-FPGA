@@ -1,5 +1,4 @@
-# Peruri-Hackathon: Ultra-Low-Power ASCON-AEAD128 & Silicon PUF Core (FPGA DE1-Nano)
-**PERURI Chip Hackathon 2026 — Area Inovasi: 01. Secure Identity & Security Element Chip**
+# Asli-IniChip: Desain Secure Element Chip Ultra-Low-Power Berbasis Ascon-AEAD128 dan Silicon RO-PUF dengan Proteksi Active Guard-Ring untuk Anti-Pemalsuan Ijazah
 
 Arsitektur perangkat keras *Secure Element* mandiri berdaya ultra-rendah yang menggabungkan kriptografi ringan **NIST SP 800-232 (Ascon-AEAD128)**, identitas silikon **Suh-Devadas Differential Ring Oscillator PUF**, dan proteksi fisik **Active Guard-Ring Break Zeroization (FIPS 140-3)** pada FPGA Cyclone V (Terasic DE1-Nano).
 
