@@ -1,0 +1,7 @@
+# Yosys synthesis script for Anti-Tamper Unit
+
+read_verilog -sv rtl/core/anti_tamper_unit.sv
+
+hierarchy -check -top anti_tamper_unit
+synth_intel -family cycloneiv -nodsp -top anti_tamper_unit
+stat

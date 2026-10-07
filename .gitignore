@@ -4,3 +4,4 @@ __pycache__/
 *.vcd
 *.log
 sim/sim_*
+abc.history

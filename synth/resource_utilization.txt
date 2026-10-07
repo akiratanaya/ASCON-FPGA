@@ -1,0 +1,24 @@
+SINTESIS RESOURCE HARDWARE: ASCON-AEAD128 + PUF (DE10-NANO)
+======================================================================================
+
+=== 1. TABEL ESTIMASI PENGGUNAAN RESOURCE (BUKTI PROPOSAL / LAPORAN) ===
++-----------------------------+---------------------------+----------------------------+---------------+
+| Komponen Resource           | Estimasi Penggunaan       | Kapasitas DE10-Nano        | Utilisasi (%) |
++-----------------------------+---------------------------+----------------------------+---------------+
+| Logic Elements / LUT        | 12,474 LEs                | 110,000 LEs / 41,910 ALMs  |      11.34% |
+| Registers / Flip-Flops (FF) |  4,823 FFs                | 415,000                    |       1.16% |
+| Block RAM (M10K)            |      0 Kbits (0 Blocks)   | 5,570 Kbits                |       0.00% |
+| DSP Blocks                  |      0 DSP                | 112 DSP                    |       0.00% |
+| Total Board Footprint       | < 12% Chip Area           | 100% Full Device           |      11.34% |
++-----------------------------+---------------------------+----------------------------+---------------+
+
+=== 2. RINCIAN MODULAR (SUB-KOMPONEN SISTEM) ===
++-------------------------+-----------------------+--------------+-----------------+---------------+
+| Modul Hardware          | File Sumber           |    LUT / LEs | Registers (DFF) |   Total Cells |
++-------------------------+-----------------------+--------------+-----------------+---------------+
+| Anti-Tamper Unit        | anti_tamper_unit.sv   |            1 |               5 |             7 |
+| Ascon-AEAD128 Core      | ascon_aead_top.sv     |        2,105 |             594 |         2,699 |
+| Suh-Devadas RO-PUF      | suh_devadas_ro_puf.sv |       10,402 |           4,227 |        14,629 |
++-------------------------+-----------------------+--------------+-----------------+---------------+
+| Full Chip (ascon_top)   | ascon_top.sv          |       12,474 |           4,823 |        17,298 |
++-------------------------+-----------------------+--------------+-----------------+---------------+

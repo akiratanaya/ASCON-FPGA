@@ -1,0 +1,7 @@
+# Yosys synthesis script for Suh-Devadas RO-PUF
+
+read_verilog -sv rtl/core/suh_devadas_ro_puf.sv
+
+hierarchy -check -top suh_devadas_ro_puf
+synth_intel -family cycloneiv -nodsp -top suh_devadas_ro_puf
+stat

@@ -1,0 +1,26 @@
+# Yosys synthesis script for Intel/Altera Cyclone IV FPGA (Logic Elements)
+
+read_verilog -sv rtl/primitives/mux2.sv
+read_verilog -sv rtl/primitives/mux4.sv
+read_verilog -sv rtl/primitives/dff_en_clr.sv
+read_verilog -sv rtl/primitives/rot_right64.sv
+read_verilog -sv rtl/primitives/round_constant_rom.sv
+read_verilog -sv rtl/primitives/sbox5_chi.sv
+read_verilog -sv rtl/primitives/ascon_sbox_layer.sv
+read_verilog -sv rtl/core/ascon_round_dp.sv
+read_verilog -sv rtl/core/ascon_state_register.sv
+read_verilog -sv rtl/core/ascon_aead_datapath.sv
+read_verilog -sv rtl/core/ascon_aead_fsm.sv
+read_verilog -sv rtl/core/ascon_aead_top.sv
+read_verilog -sv rtl/core/suh_devadas_ro_puf.sv
+read_verilog -sv rtl/core/anti_tamper_unit.sv
+read_verilog -sv rtl/ascon_top.sv
+
+# Top module hierarchy
+hierarchy -check -top ascon_top
+
+# Synthesize targeting Intel Cyclone IV (counts LEs and DFFs)
+synth_intel -family cycloneiv -nodsp -top ascon_top
+
+# Print synthesis resource utilization statistics
+stat
