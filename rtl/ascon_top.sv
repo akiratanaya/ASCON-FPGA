@@ -1,4 +1,4 @@
-// Peruri-SmartCert Top-Level Chip: ASCON-AEAD128 + PUF + Anti-Tamper
+// Top-Level Secure Element: ASCON-AEAD128 + PUF + Anti-Tamper
 `timescale 1ns / 1ps
 
 module ascon_top (

@@ -1,0 +1,54 @@
+[*]
+[*] GTKWave Analyzer (Automated Layout for RTL Verification Suite)
+[*]
+[dumpfile] "sim/waves/ascon_verification.vcd"
+[savefile] "sim/waves/ascon_verification.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+*-openshort 0
+*-openshort 1
+*-openshort 2
+*-openshort 3
+*-openshort 4
+@28
+ascon_verification_suite.clk
+ascon_verification_suite.rst_n
+@200
+-
+-================ PROTOCOL HANDSHAKE ================
+@28
+ascon_verification_suite.start
+ascon_verification_suite.busy
+ascon_verification_suite.done
+@200
+-
+-=========== INPUT / OUTPUT OPERANDS (HEX) ==========
+@22
+ascon_verification_suite.ext_key[127:0]
+ascon_verification_suite.nonce[127:0]
+ascon_verification_suite.data_in[127:0]
+ascon_verification_suite.tag[127:0]
+@200
+-
+-========== FSM INTERNAL STATE & ROUND ==============
+@28
+ascon_verification_suite.u_dut.u_ascon_core.u_fsm.state_q[3:0]
+ascon_verification_suite.u_dut.u_ascon_core.u_fsm.round_idx[3:0]
+@200
+-
+-=========== ACTIVE ANTI-TAMPER SENSOR ==============
+@28
+ascon_verification_suite.guard_ring_in
+ascon_verification_suite.tamper_lock
+@200
+-
+-============ SILICON PUF KEY EXTRACTION ============
+@28
+ascon_verification_suite.puf_start
+ascon_verification_suite.puf_done
+ascon_verification_suite.use_puf_key
+@22
+ascon_verification_suite.u_dut.internal_puf_key[127:0]
+[pattern_trace] 1
+[pattern_trace] 0

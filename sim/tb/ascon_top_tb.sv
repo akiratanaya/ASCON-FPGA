@@ -124,7 +124,7 @@ module ascon_top_tb;
 
         #50;
         $display("============================================================");
-        $display(" [SYS-TB] ALL PERURI-SMARTCERT SYSTEM TESTS PASSED!");
+        $display(" [SYS-TB] ALL SECURE ELEMENT SYSTEM TESTS PASSED!");
         $display("============================================================");
         $finish;
     end
