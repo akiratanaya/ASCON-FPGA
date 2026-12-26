@@ -4,6 +4,24 @@ Arsitektur perangkat keras *Secure Element* mandiri berdaya ultra-rendah yang me
 
 ---
 
+## Arsitektur
+
+```mermaid
+flowchart LR
+    PUF["RO-PUF<br/>128-bit key"] --> MUX{"Pemilih key"}
+    EXT["Key eksternal"] --> MUX
+    MUX --> DP
+    RING["Guard ring"] --> TAMPER["Anti-tamper unit"]
+    TAMPER -- tamper_break --> FSM
+    DATA["Nonce, data"] --> DP
+    subgraph CORE["Core Ascon-AEAD128"]
+        FSM["Controller FSM"] --> DP["Datapath dan permutasi"]
+    end
+    DP --> OUT["Ciphertext, tag"]
+```
+
+---
+
 ## Latar Belakang & Motivasi Desain
 
 Pemalsuan ijazah dan dokumen berharga akademik di Indonesia menjadi ancaman terhadap integritas sistem pendidikan, rekrutmen ASN, dan dunia industri. Solusi pengamanan konvensional saat ini memiliki keterbatasan mendasar:
